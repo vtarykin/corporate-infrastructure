@@ -1,0 +1,60 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+
+# Credentials and private configuration
+credentials/
+private/
+*_credentials.*
+*_secrets.*
+
+# SSH files
+.ssh/
+id_rsa
+id_ed25519
+known_hosts
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+*.swp
+*.swo
+*~
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PowerShell
+*.ps1xml
+

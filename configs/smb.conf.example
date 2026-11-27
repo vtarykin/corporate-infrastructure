@@ -1,0 +1,45 @@
+
+[global]
+   workgroup = CORP
+   realm = CORP.LAB
+   security = ADS
+
+   server role = member server
+   server string = CORP-LNX01 File Server
+
+   kerberos method = secrets and keytab
+   dedicated keytab file = /etc/krb5.keytab
+
+   winbind use default domain = yes
+   winbind enum users = no
+   winbind enum groups = no
+   winbind refresh tickets = yes
+
+   idmap config * : backend = tdb
+   idmap config * : range = 3000-7999
+
+   idmap config CORP : backend = rid
+   idmap config CORP : range = 10000-999999
+
+   template shell = /bin/bash
+   template homedir = /home/%U
+
+   log file = /var/log/samba/%m.log
+   max log size = 1000
+
+   server min protocol = SMB2
+   map to guest = never
+
+[corporate]
+   path = /srv/samba/corporate
+   browseable = yes
+   read only = no
+   guest ok = no
+
+   valid users = @"GG-FileShare-Read" @"GG-FileShare-Modify"
+   write list = @"GG-FileShare-Modify"
+
+   create mask = 0660
+   directory mask = 0770
+   inherit permissions = yes
+
